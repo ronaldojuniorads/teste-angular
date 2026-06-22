@@ -1,0 +1,102 @@
+<section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true">
+    <svg class="splash-ghost" viewBox="0 0 600 600" fill="none">
+      <path d="M300 40C420 40 520 130 540 250C555 340 520 420 460 470C400 520 320 540 250 520C150 492 60 410 50 300C40 190 130 80 250 50C266 46 283 40 300 40Z" fill="url(#ghostGrad)" />
+      <defs>
+        <radialGradient id="ghostGrad" cx="0.5" cy="0.4" r="0.7">
+          <stop offset="0%" stop-color="#A8D672" stop-opacity="0.16" />
+          <stop offset="100%" stop-color="#A8D672" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+    </svg>
+  </div>
+
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Açaí 100% natural · sem xarope de glucose</p>
+      <h1 class="headline">
+        Geladinho na<br />
+        medida certa<br />
+        pra <span class="accent">recarregar</span>
+      </h1>
+      <p class="sub">
+        Polpa batida na hora, cremosidade de tigela de restaurante,
+        entregue na sua porta. Escolha o tamanho e bora.
+      </p>
+      <div class="hero-actions">
+        <a href="#produtos" class="btn-primary">Ver tamanhos</a>
+        <a href="#sobre" class="btn-ghost">Como é feito</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="cup-card">
+        <span class="cup-card-label">Roxinho · Açaí Frozen</span>
+
+        <svg class="cup" viewBox="0 0 260 320" fill="none">
+          <ellipse cx="130" cy="300" rx="70" ry="14" fill="#1C0F33" opacity="0.4" />
+          <path d="M55 70L75 280C77 296 92 308 108 308H152C168 308 183 296 185 280L205 70Z" fill="url(#cupGrad)" stroke="#FFF8EC" stroke-opacity="0.25" stroke-width="2" />
+          <path d="M55 70C55 50 88 38 130 38C172 38 205 50 205 70C205 90 172 102 130 102C88 102 55 90 55 70Z" fill="url(#topGrad)" />
+          <ellipse cx="130" cy="70" rx="68" ry="26" fill="#1C0F33" opacity="0.45" />
+          <ellipse cx="130" cy="66" rx="68" ry="24" fill="url(#pulpGrad)" />
+          <path d="M95 60C100 50 110 45 120 48C128 50 130 58 138 58C146 58 150 48 160 50C168 52 170 62 165 68" stroke="#A8D672" stroke-width="3" stroke-linecap="round" fill="none" />
+          <circle cx="108" cy="64" r="4" fill="#FFF8EC" />
+          <circle cx="150" cy="62" r="3" fill="#E84393" />
+          <circle cx="130" cy="74" r="3.5" fill="#A8D672" />
+          <rect x="120" y="10" width="6" height="36" rx="3" fill="#A8D672" transform="rotate(-8 123 28)" />
+          <defs>
+            <linearGradient id="cupGrad" x1="60" y1="80" x2="200" y2="300" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#6B2D8C" />
+              <stop offset="100%" stop-color="#2D1B4E" />
+            </linearGradient>
+            <linearGradient id="topGrad" x1="55" y1="40" x2="205" y2="100" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#8B45B6" />
+              <stop offset="100%" stop-color="#6B2D8C" />
+            </linearGradient>
+            <radialGradient id="pulpGrad" cx="0.5" cy="0.4" r="0.6">
+              <stop offset="0%" stop-color="#7A3699" />
+              <stop offset="100%" stop-color="#4A2470" />
+            </radialGradient>
+          </defs>
+        </svg>
+
+        <div class="cup-card-footer">
+          <span>700ml</span>
+          <span class="dot" aria-hidden="true">•</span>
+          <span>cremoso</span>
+        </div>
+      </div>
+
+      <div class="side-actions">
+        <button class="side-btn" type="button" (click)="toggleLike()" [class.liked]="liked()" [attr.aria-pressed]="liked()" aria-label="Curtir">
+          <svg width="22" height="22" viewBox="0 0 24 24" [attr.fill]="liked() ? '#E84393' : 'none'" stroke="currentColor" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="side-count">{{ likeCount() | number }}</span>
+        </button>
+
+        <a href="#produtos" class="side-btn" aria-label="Comentários / dúvidas">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+          <span class="side-count">128</span>
+        </a>
+
+        <button class="side-btn" type="button" aria-label="Compartilhar">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="16 3 21 3 21 8"></polyline>
+            <line x1="4" y1="20" x2="21" y2="3"></line>
+            <polyline points="21 16 21 21 16 21"></polyline>
+            <line x1="15" y1="15" x2="21" y2="21"></line>
+            <line x1="4" y1="4" x2="9" y2="9"></line>
+          </svg>
+          <span class="side-count">52</span>
+        </button>
+      </div>
+
+      <button class="buy-now" type="button" (click)="orderClick.emit()">
+        Pedir agora
+      </button>
+    </div>
+  </div>
+</section>

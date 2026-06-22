@@ -1,0 +1,7 @@
+<app-nav (cartClick)="openCart()"></app-nav>
+<main>
+  <app-hero (orderClick)="openCart()"></app-hero>
+  <app-products></app-products>
+</main>
+<app-footer></app-footer>
+<app-cart [open]="cartOpen()" (closeRequest)="closeCart()"></app-cart>

@@ -1,0 +1,53 @@
+<section class="products" id="produtos">
+  <div class="products-head">
+    <p class="eyebrow">Escolha o tamanho</p>
+    <h2>Do copo solo ao<br />balde de família</h2>
+  </div>
+
+  <div class="grid">
+    @for (product of products; track product.id) {
+      <article class="card">
+        @if (product.tag) {
+          <span class="card-tag">{{ product.tag }}</span>
+        }
+
+        <div class="card-visual">
+          <svg viewBox="0 0 140 160" fill="none" class="mini-cup">
+            <path d="M30 38L42 148C43.5 156 51 162 59 162H81C89 162 96.5 156 98 148L110 38Z" fill="url(#miniGrad)" />
+            <ellipse cx="70" cy="38" rx="40" ry="16" fill="#8B45B6" />
+            <circle cx="58" cy="34" r="2.6" fill="#FFF8EC" />
+            <circle cx="80" cy="32" r="2" fill="#E84393" />
+            <circle cx="70" cy="40" r="2.2" fill="#A8D672" />
+            <defs>
+              <linearGradient id="miniGrad" x1="30" y1="38" x2="110" y2="162" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#6B2D8C" />
+                <stop offset="100%" stop-color="#2D1B4E" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="size-badge">{{ product.size }}<small>{{ product.unit }}</small></span>
+        </div>
+
+        <h3>{{ product.name }}</h3>
+        <p class="card-desc">{{ product.description }}</p>
+        <p class="card-servings">{{ product.servings }}</p>
+
+        <div class="card-footer">
+          <span class="price">R$ {{ product.price | number: '1.2-2' }}</span>
+
+          @if (quantityOf(product.id) === 0) {
+            <button class="add-btn" type="button" (click)="add(product)">
+              Adicionar
+            </button>
+          } @else {
+            <div class="stepper">
+              <button type="button" (click)="decrease(product.id)" aria-label="Diminuir quantidade">−</button>
+              <span>{{ quantityOf(product.id) }}</span>
+              <button type="button" (click)="add(product)" aria-label="Aumentar quantidade">+</button>
+            </div>
+          }
+        </div>
+      </article>
+    }
+  </div>
+</section>
